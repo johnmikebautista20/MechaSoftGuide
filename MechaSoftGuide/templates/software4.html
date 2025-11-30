@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Software 4 - Mitsubishi FX-Trainer</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+    <style>
+        .container {
+            max-width: 900px;
+            margin: 30px auto;
+            padding: 25px;
+            background-color: #fff;
+            border-radius: 12px;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+        }
+        h1 {
+            text-align: center;
+            color: #0288d1;
+            margin-bottom: 15px;
+        }
+        p {
+            line-height: 1.6;
+            margin: 10px 0 25px;
+            text-align: justify;
+        }
+        .software-image {
+            display: block;
+            margin: 0 auto 20px auto;
+            width: 160px;
+            height: auto;
+        }
+        .tab-buttons {
+            text-align: center;
+            margin-top: 20px;
+        }
+        .tab-buttons button {
+            padding: 10px 22px;
+            margin: 5px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            background-color: #0288d1;
+            color: white;
+            transition: 0.3s;
+        }
+        .tab-buttons button:hover {
+            background-color: #0277bd;
+        }
+        .tab-buttons button.active {
+            background-color: #01579b;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+        }
+        .tab-content {
+            display: none;
+            margin-top: 25px;
+        }
+        .tab-content.active {
+            display: block;
+            animation: fadeIn 0.5s ease-in-out;
+        }
+        @keyframes fadeIn { from {opacity:0;} to {opacity:1;} }
+        .step-image {
+            width: 100%;
+            max-width: 680px;
+            height: auto;
+            display: block;
+            margin: 15px auto;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+        .step-title {
+            font-weight: bold;
+            text-align: center;
+            margin-top: 25px;
+            color: #0288d1;
+        }
+        .step-description {
+            margin: 10px 0 20px 0;
+        }
+        .return-home {
+            margin-top: 40px;
+            text-align: center;
+        }
+        .return-home a {
+            text-decoration: none;
+            font-weight: bold;
+            color: #0288d1;
+            font-size: 16px;
+        }
+        .return-home a:hover {
+            color: #01579b;
+        }
+        .download-link {
+            display: inline-block;
+            margin-top: 15px;
+            padding: 12px 25px;
+            background-color: #43a047;
+            color: white;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+        .download-link:hover {
+            background-color: #2e7d32;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Software 4 - Mitsubishi FX-Trainer (PLC Simulator)</h1>
+
+        <img src="{{ url_for('static', filename='images/plc-.png') }}" alt="PLC Trainer Logo" class="software-image">
+
+        <p>This software helps Mechatronics students learn PLC programming using Mitsubishi FX ladder logic.</p>
+
+        <div class="tab-buttons">
+            <button class="tab-btn active" onclick="openTab(event, 'download')">How to Download</button>
+            <button class="tab-btn" onclick="openTab(event, 'tutorial')">Tutorial / How to Use</button>
+        </div>
+
+        <!-- DOWNLOAD -->
+        <div id="download" class="tab-content active">
+            <h2>Download Instructions</h2>
+            <ol>
+                <li>Open the <strong>Mitsubishi FX-Trainer</strong> folder.<br>
+                    <img src="{{ url_for('static', filename='images/uno.png') }}" class="step-image">
+                </li>
+                <li>Run <strong>Setup</strong> and click <strong>Next</strong> on all options.<br>
+                    <img src="{{ url_for('static', filename='images/dos.png') }}" class="step-image">
+                </li>
+                <li>Right-click <strong>FX-Trainer-Beg-E</strong> in the installation folder → "Show more options".<br>
+                    <img src="{{ url_for('static', filename='images/tres.png') }}" class="step-image">
+                </li>
+                <li>Send to <strong>Desktop (create shortcut)</strong>.<br>
+                    <img src="{{ url_for('static', filename='images/kwatro.png') }}" class="step-image">
+                </li>
+            </ol>
+            <a class="download-link" href="https://drive.google.com/uc?export=download&id=12Br3vvh4k0zK3_LXzAHDsL5pfAvG1K7y" target="_blank">
+                Download Mitsubishi FX-Trainer
+            </a>
+        </div>
+
+        <!-- TUTORIAL -->
+        <div id="tutorial" class="tab-content">
+            <h3>Tutorial / How to Use FX-Trainer</h3>
+
+            <div class="step-title">Image 1 – Menu & Lesson Layout</div>
+            <img src="{{ url_for('static', filename='images/fx.png') }}" class="step-image">
+            <p class="step-description">
+                Menu bar – basic commands: file, simulation control, tools, help.<br>
+                Lesson tabs – switch between lessons and exercises.<br>
+                Side menu buttons – access exercises, flow charts, configuration.<br>
+                Lesson panels – main workspace for training topics.
+            </p>
+
+            <div class="step-title">Image 2 – Create an Account</div>
+            <img src="{{ url_for('static', filename='images/tatt1.png') }}" class="step-image">
+            <p class="step-description">Register to start FX-Trainer lessons and exercises.</p>
+
+            <div class="step-title">Image 3 – Interface Instructions</div>
+            <img src="{{ url_for('static', filename='images/tatt2.png') }}" class="step-image">
+            <p class="step-description">
+                Click professor icon for instructions.<br>
+                Edit Ladder – create ladder diagrams.<br>
+                Write to PLC – upload program.<br>
+                F, T, S – change view.<br>
+                Arrows – navigate pages.<br>
+                Main – return home.
+            </p>
+
+            <div class="step-title">Image 4 – Components Selection</div>
+            <img src="{{ url_for('static', filename='images/tatt3.png') }}" class="step-image">
+            <p class="step-description">Select components to build your ladder diagram.</p>
+
+            <div class="step-title">Image 5 – Program Creation</div>
+            <img src="{{ url_for('static', filename='images/tatt4.png') }}" class="step-image">
+            <p class="step-description">Create your ladder program in the editor panel.</p>
+
+            <div class="step-title">Image 6 – Program Conversion / Confirmation</div>
+            <img src="{{ url_for('static', filename='images/tatt5.png') }}" class="step-image">
+            <p class="step-description">Convert or confirm the program before uploading.</p>
+
+            <div class="step-title">Image 7 – Upload Program to PLC</div>
+            <img src="{{ url_for('static', filename='images/tatt6.png') }}" class="step-image">
+            <p class="step-description">Upload the program to the PLC for testing.</p>
+
+            <div class="step-title">Image 8 – 3D Simulation</div>
+            <img src="{{ url_for('static', filename='images/tatt7.png') }}" class="step-image">
+            <p class="step-description">Simulate the program in 3D to visualize operations.</p>
+        </div>
+
+        <div class="return-home">
+            <a href="{{ url_for('home') }}">&#8592; Return to Home Page</a>
+        </div>
+    </div>
+
+    <script>
+        function openTab(evt, tabName) {
+            const tabcontent = document.querySelectorAll(".tab-content");
+            const tabbtns = document.querySelectorAll(".tab-btn");
+            tabcontent.forEach(tc => tc.classList.remove("active"));
+            tabbtns.forEach(btn => btn.classList.remove("active"));
+            document.getElementById(tabName).classList.add("active");
+            evt.currentTarget.classList.add("active");
+        }
+    </script>
+</body>
+</html>

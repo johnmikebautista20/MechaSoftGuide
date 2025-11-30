@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Software 1 - Circuit Wizard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+
+    <style>
+        /* General Container */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(to right, #f0f4f8, #d9e2ec);
+            color: #333;
+            margin: 0;
+            padding: 0;
+        }
+        .container {
+            max-width: 950px;
+            margin: 30px auto;
+            padding: 25px;
+            background-color: #fff;
+            border-radius: 12px;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+        }
+        h1 {
+            text-align: center;
+            color: #007bff;
+            margin-bottom: 15px;
+        }
+        p {
+            line-height: 1.6;
+            margin: 10px 0 25px;
+            text-align: justify;
+        }
+
+        /* Software Image */
+        .software-image {
+            display: block;
+            margin: 0 auto 20px auto;
+            width: 160px;
+            height: auto;
+        }
+
+        /* Tabs */
+        .tab-buttons {
+            text-align: center;
+            margin-top: 20px;
+        }
+        .tab-buttons button {
+            padding: 10px 22px;
+            margin: 5px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            background-color: #007bff;
+            color: white;
+            transition: 0.3s;
+        }
+        .tab-buttons button:hover {
+            background-color: #0056b3;
+        }
+        .tab-buttons button.active {
+            background-color: #004085;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+        }
+
+        /* Tab Content */
+        .tab-content {
+            display: none;
+            margin-top: 25px;
+        }
+        .tab-content.active {
+            display: block;
+            animation: fadeIn 0.5s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from {opacity: 0;}
+            to {opacity: 1;}
+        }
+
+        /* Images in Tabs */
+        .step-image {
+            width: 100%;
+            max-width: 680px;
+            height: auto;
+            display: block;
+            margin: 15px auto;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+        .tutorial-title {
+            font-weight: bold;
+            text-align: center;
+            margin-top: 25px;
+            color: #007bff;
+        }
+
+        /* Return Home */
+        .return-home {
+            margin-top: 40px;
+            text-align: center;
+        }
+        .return-home a {
+            text-decoration: none;
+            font-weight: bold;
+            color: #007bff;
+            font-size: 16px;
+        }
+        .return-home a:hover {
+            color: #004085;
+        }
+
+        /* Download Link */
+        .download-link {
+            display: inline-block;
+            margin-top: 15px;
+            padding: 12px 25px;
+            background-color: #28a745;
+            color: white;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+        .download-link:hover {
+            background-color: #1e7e34;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Software 1 - Circuit Wizard</h1>
+
+        <img src="{{ url_for('static', filename='images/circuit-wizard-icon.png') }}"
+             alt="Circuit Wizard Logo" class="software-image">
+
+        <p>
+            Circuit Wizard is a powerful electronics design software used by Mechatronics students to create, simulate, and test electronic circuits.
+        </p>
+
+        <!-- TAB BUTTONS -->
+        <div class="tab-buttons">
+            <button class="tab-btn active" onclick="openTab(event, 'download')">How to Download</button>
+            <button class="tab-btn" onclick="openTab(event, 'tutorial')">Tutorial / How to Use</button>
+            <button class="tab-btn" onclick="openTab(event, 'practice')">Practice Problems</button>
+        </div>
+
+        <!-- TAB 1 – DOWNLOAD -->
+        <div id="download" class="tab-content active">
+            <h2>Download Instructions</h2>
+            <ol>
+                <li>Extract the downloaded file, then open the <strong>Circuit Wizard</strong> folder.
+                    <img src="{{ url_for('static', filename='images/isa.png') }}" class="step-image">
+                </li>
+                <li>Double click <strong>setup</strong> to start installation.
+                    <img src="{{ url_for('static', filename='images/dalwa.png') }}" class="step-image">
+                </li>
+                <li>Open the <strong>serial</strong> file to find your Serial Number and Unlock Code.
+                    <img src="{{ url_for('static', filename='images/tatlo.png') }}" class="step-image">
+                </li>
+                <li>Copy the Serial Number and paste it into the setup window, then proceed.
+                    <img src="{{ url_for('static', filename='images/apat.png') }}" class="step-image">
+                </li>
+                <li>Open <strong>cw150web</strong> folder and run the application.
+                    <img src="{{ url_for('static', filename='images/lima.png') }}" class="step-image">
+                </li>
+                <li>Paste the Serial Number again when prompted.
+                    <img src="{{ url_for('static', filename='images/anim.png') }}" class="step-image">
+                </li>
+                <li>Finally, run the software and paste the <strong>Unlock Code</strong> to activate it.
+                    <img src="{{ url_for('static', filename='images/pito.png') }}" class="step-image">
+                </li>
+            </ol>
+            <a class="download-link" href="https://drive.google.com/uc?export=download&id=1HNNzTMNPyKFyPjvjF5Nd98QZgNgtGnd0" target="_blank">
+                Download Circuit Wizard
+            </a>
+        </div>
+
+        <!-- TAB 2 – TUTORIAL -->
+        <div id="tutorial" class="tab-content">
+            <h3>Tutorial / How to Use Circuit Wizard</h3>
+
+            <div class="tutorial-title">Image 1 – Parts of Software</div>
+            <img src="{{ url_for('static', filename='images/cir.png') }}" class="step-image">
+            <ol>
+                <li>Main Menu Bar – File/Edit/View options.</li>
+                <li>Toolbar – Quick access: Save, Print, Zoom, Undo.</li>
+                <li>Design Levels – Select circuit display style.</li>
+                <li>Component Gallery & Help – Add components, sample circuits, or view help.</li>
+                <li>Design View Tabs – Switch between Circuit, PCB Layout, and Bill of Materials.</li>
+                <li>Workspace – Build and simulate your circuit here.</li>
+            </ol>
+
+            <div class="tutorial-title">Image 2 – Creating a Diagram/Circuit</div>
+            <img src="{{ url_for('static', filename='images/tut2.png') }}" class="step-image">
+            <p>Open the gallery and select the components you need.</p>
+
+            <div class="tutorial-title">Image 3 – Creating a Diagram/Circuit</div>
+            <img src="{{ url_for('static', filename='images/tut3.png') }}" class="step-image">
+            <p>Arrange and connect components in the workspace to build your circuit.</p>
+
+            <div class="tutorial-title">Image 4 – Creating a Diagram/Circuit</div>
+            <img src="{{ url_for('static', filename='images/tut4.png') }}" class="step-image">
+            <p>Click the <strong>Play</strong> button to simulate your circuit.</p>
+
+            <div class="tutorial-title">Image 5 – Creating a Diagram/Circuit</div>
+            <img src="{{ url_for('static', filename='images/tut5.png') }}" class="step-image">
+            <p>Convert to PCB layout if needed and modify the PCB as desired.</p>
+        </div>
+
+        <!-- TAB 3 – PRACTICE -->
+        <div id="practice" class="tab-content">
+            <h3>Practice Problems</h3>
+            <ol>
+                <li><strong>Simple LED Circuit</strong><br>Build a circuit with an LED and resistor. Simulate it to verify the LED lights up.</li>
+                <li><strong>Blinking LED with 555 Timer</strong><br>Create a 555 timer astable circuit to make an LED blink. Adjust resistor/capacitor values to observe timing changes.</li>
+                <li><strong>Transistor Switch Circuit</strong><br>Use a transistor to switch an LED or small motor on and off. Test the ON/OFF behavior in simulation.</li>
+                <li><strong>Series and Parallel Resistor Circuits</strong><br>Build both series and parallel resistor circuits. Measure voltage drops and current flow.</li>
+                <li><strong>Component Replacement Challenge</strong><br>Replace a resistor or LED in an existing circuit and observe how it affects circuit performance.</li>
+            </ol>
+        </div>
+
+        <!-- RETURN HOME -->
+        <div class="return-home">
+            <a href="{{ url_for('home') }}">&#8592; Return to Home Page</a>
+        </div>
+    </div>
+
+    <script>
+        function openTab(evt, tabName) {
+            const tabcontent = document.querySelectorAll(".tab-content");
+            const tabbtns = document.querySelectorAll(".tab-btn");
+
+            tabcontent.forEach(tc => tc.classList.remove("active"));
+            tabbtns.forEach(btn => btn.classList.remove("active"));
+
+            document.getElementById(tabName).classList.add("active");
+            evt.currentTarget.classList.add("active");
+        }
+    </script>
+</body>
+</html>

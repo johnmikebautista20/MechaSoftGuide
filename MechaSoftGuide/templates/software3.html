@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Software 3 - Hydraulics Fluidsim</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+
+    <style>
+        .container {
+            max-width: 900px;
+            margin: 30px auto;
+            padding: 25px;
+            background-color: #fff;
+            border-radius: 12px;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+        }
+        h1 {
+            text-align: center;
+            color: #0288d1;
+            margin-bottom: 15px;
+        }
+        p {
+            line-height: 1.6;
+            margin: 10px 0 25px;
+            text-align: justify;
+        }
+        .software-image {
+            display: block;
+            margin: 0 auto 20px auto;
+            width: 160px;
+            height: auto;
+        }
+        .tab-buttons {
+            text-align: center;
+            margin-top: 20px;
+        }
+        .tab-buttons button {
+            padding: 10px 22px;
+            margin: 5px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            background-color: #0288d1;
+            color: white;
+            transition: 0.3s;
+        }
+        .tab-buttons button:hover {
+            background-color: #0277bd;
+        }
+        .tab-buttons button.active {
+            background-color: #01579b;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+        }
+        .tab-content {
+            display: none;
+            margin-top: 25px;
+        }
+        .tab-content.active {
+            display: block;
+            animation: fadeIn 0.5s ease-in-out;
+        }
+        @keyframes fadeIn { from {opacity:0;} to {opacity:1;} }
+
+        .step-image {
+            width: 100%;
+            max-width: 680px;
+            height: auto;
+            display: block;
+            margin: 15px auto;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+        .tutorial-title {
+            font-weight: bold;
+            text-align: center;
+            margin-top: 25px;
+            color: #0288d1;
+        }
+        .tutorial-description {
+            margin: 10px 0 20px 0;
+        }
+        .return-home {
+            margin-top: 40px;
+            text-align: center;
+        }
+        .return-home a {
+            text-decoration: none;
+            font-weight: bold;
+            color: #0288d1;
+            font-size: 16px;
+        }
+        .return-home a:hover {
+            color: #01579b;
+        }
+        .download-link {
+            display: inline-block;
+            margin-top: 15px;
+            padding: 12px 25px;
+            background-color: #43a047;
+            color: white;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+        .download-link:hover {
+            background-color: #2e7d32;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Software 3 - Hydraulics Fluidsim</h1>
+
+        <img src="{{ url_for('static', filename='images/fluidsim.png') }}"
+             alt="Hydraulics Logo" class="software-image">
+
+        <p>This software helps Mechatronics students simulate hydraulic and electro-hydraulic systems easily.</p>
+
+        <div class="tab-buttons">
+            <button class="tab-btn active" onclick="openTab(event, 'download')">How to Download</button>
+            <button class="tab-btn" onclick="openTab(event, 'tutorial')">Tutorial / How to Use</button>
+            <button class="tab-btn" onclick="openTab(event, 'practice')">Practice Problems</button>
+        </div>
+
+        <!-- DOWNLOAD -->
+        <div id="download" class="tab-content active">
+            <h2>Download Instructions</h2>
+            <ol>
+                <li>Open the extracted <strong>Fluidsim</strong> folder.<br>
+                    <img src="{{ url_for('static', filename='images/one.png') }}" class="step-image">
+                </li>
+                <li>Open <strong>Hydraulics</strong> folder.<br>
+                    <img src="{{ url_for('static', filename='images/wan.png') }}" class="step-image">
+                </li>
+                <li>Open <strong>Bin</strong> folder.<br>
+                    <img src="{{ url_for('static', filename='images/three.png') }}" class="step-image">
+                </li>
+                <li>Right-click <strong>fl_sim_p</strong> (Application), select "Show more options".<br>
+                    <img src="{{ url_for('static', filename='images/tri.png') }}" class="step-image">
+                </li>
+                <li>Click "Send to" → "Desktop".<br>
+                    <img src="{{ url_for('static', filename='images/tu.png') }}" class="step-image">
+                </li>
+            </ol>
+            <a class="download-link" href="https://drive.google.com/uc?export=download&id=1LOi-6ka5AOu1Mdti2PRXq1ObqP58GsN2" target="_blank">
+                Download Software 3
+            </a>
+        </div>
+
+        <!-- TUTORIAL -->
+        <div id="tutorial" class="tab-content">
+            <h3>Tutorial / How to Use Hydraulics Fluidsim</h3>
+
+            <h2>Hydraulics</h2>
+            <div class="tutorial-title">Image 1 – Software Layout</div>
+            <img src="{{ url_for('static', filename='images/hy.png') }}" class="step-image">
+            <div class="tutorial-description">
+                1. Menu Bar – File, Edit, View, Settings.<br>
+                2. Toolbar – Zoom, Run, Pause, Stop.<br>
+                3. Component Library – Hydraulic symbols.<br>
+                4. Workspace – Build your hydraulic diagram.
+            </div>
+
+            <div class="tutorial-title">Image 2 – Create New Diagram</div>
+            <img src="{{ url_for('static', filename='images/tat1.png') }}" class="step-image">
+            <p>Click <strong>New</strong> to create a hydraulic diagram.</p>
+
+            <div class="tutorial-title">Image 3 – Add Components</div>
+            <img src="{{ url_for('static', filename='images/tat2.png') }}" class="step-image">
+            <p>Select components and arrange your hydraulic circuit.</p>
+
+            <div class="tutorial-title">Image 4 – Edit Components</div>
+            <img src="{{ url_for('static', filename='images/tat3.png') }}" class="step-image">
+            <p>Double-click valves to modify settings and label components.</p>
+
+            <div class="tutorial-title">Image 5 – Complete Circuit</div>
+            <img src="{{ url_for('static', filename='images/tat4.png') }}" class="step-image">
+            <p>Finalize the hydraulic diagram.</p>
+
+            <div class="tutorial-title">Image 6 – Simulate Circuit</div>
+            <img src="{{ url_for('static', filename='images/tat5.png') }}" class="step-image">
+            <p>Press <strong>Play</strong> to simulate the hydraulic system.</p>
+
+            <h2>Electro-Hydraulics</h2>
+            <div class="tutorial-title">Image 7 – Add Electrical Components</div>
+            <img src="{{ url_for('static', filename='images/tat6.png') }}" class="step-image">
+            <p>Add relays, switches, and adjust valves for electro-hydraulic control.</p>
+
+            <div class="tutorial-title">Image 8 – Simulate Electro-Hydraulic Circuit</div>
+            <img src="{{ url_for('static', filename='images/tat6.png') }}" class="step-image">
+            <p>Press <strong>Play</strong> to test the system.</p>
+        </div>
+
+        <!-- PRACTICE -->
+        <div id="practice" class="tab-content">
+            <h3>Practice Problems</h3>
+            <ol>
+                <li><strong>AND valve + Double Acting Cylinder</strong> – Extend cylinder when both inputs active.</li>
+                <li><strong>OR valve + Single Acting Cylinder</strong> – Cylinder activates with either input.</li>
+                <li><strong>TIMER relay + Single Acting Cylinder</strong> – Delay cylinder activation, test timer adjustment.</li>
+                <li><strong>COUNTER relay + Double Acting Cylinder</strong> – Cylinder moves after set counts.</li>
+                <li><strong>Sequence A+ B+, TIMER, A– B–</strong> – Complete cylinder operation sequence.</li>
+            </ol>
+        </div>
+
+        <div class="return-home">
+            <a href="{{ url_for('home') }}">&#8592; Return to Home Page</a>
+        </div>
+    </div>
+
+    <script>
+        function openTab(evt, tabName) {
+            const tabcontent = document.querySelectorAll(".tab-content");
+            const tabbtns = document.querySelectorAll(".tab-btn");
+            tabcontent.forEach(tc => tc.classList.remove("active"));
+            tabbtns.forEach(btn => btn.classList.remove("active"));
+            document.getElementById(tabName).classList.add("active");
+            evt.currentTarget.classList.add("active");
+        }
+    </script>
+</body>
+</html>

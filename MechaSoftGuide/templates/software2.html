@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Software 2 - Pneumatics Fluidsim</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+
+    <style>
+        /* General Container */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(to right, #e0f7fa, #e8f5e9);
+            color: #333;
+            margin: 0;
+            padding: 0;
+        }
+        .container {
+            max-width: 950px;
+            margin: 30px auto;
+            padding: 25px;
+            background-color: #fff;
+            border-radius: 12px;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+        }
+        h1 {
+            text-align: center;
+            color: #007bff;
+            margin-bottom: 15px;
+        }
+        p {
+            line-height: 1.6;
+            margin: 10px 0 25px;
+            text-align: justify;
+        }
+
+        /* Software Image */
+        .software-image {
+            display: block;
+            margin: 0 auto 20px auto;
+            width: 160px;
+            height: auto;
+        }
+
+        /* Tabs */
+        .tab-buttons {
+            text-align: center;
+            margin-top: 20px;
+        }
+        .tab-buttons button {
+            padding: 10px 22px;
+            margin: 5px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            background-color: #007bff;
+            color: white;
+            transition: 0.3s;
+        }
+        .tab-buttons button:hover {
+            background-color: #0056b3;
+        }
+        .tab-buttons button.active {
+            background-color: #004085;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+        }
+
+        /* Tab Content */
+        .tab-content {
+            display: none;
+            margin-top: 25px;
+        }
+        .tab-content.active {
+            display: block;
+            animation: fadeIn 0.5s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from {opacity: 0;}
+            to {opacity: 1;}
+        }
+
+        /* Step Images */
+        .step-image {
+            width: 100%;
+            max-width: 680px;
+            height: auto;
+            display: block;
+            margin: 15px auto;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+        .tutorial-title {
+            font-weight: bold;
+            text-align: center;
+            margin-top: 25px;
+            color: #007bff;
+        }
+        .tutorial-description {
+            margin: 10px 0 20px 0;
+        }
+
+        /* Return Home */
+        .return-home {
+            margin-top: 40px;
+            text-align: center;
+        }
+        .return-home a {
+            text-decoration: none;
+            font-weight: bold;
+            color: #007bff;
+            font-size: 16px;
+        }
+        .return-home a:hover {
+            color: #004085;
+        }
+
+        /* Download Link */
+        .download-link {
+            display: inline-block;
+            margin-top: 15px;
+            padding: 12px 25px;
+            background-color: #28a745;
+            color: white;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+        .download-link:hover {
+            background-color: #1e7e34;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Software 2 - Pneumatics Fluidsim</h1>
+
+        <img src="{{ url_for('static', filename='images/fluidsim.png') }}"
+             alt="Software 2 Logo" class="software-image">
+
+        <p>
+            Pneumatics uses compressed air to operate cylinders and valves. Electro-pneumatics adds electrical control for automation.
+        </p>
+
+        <!-- TAB BUTTONS -->
+        <div class="tab-buttons">
+            <button class="tab-btn active" onclick="openTab(event, 'download')">How to Download</button>
+            <button class="tab-btn" onclick="openTab(event, 'tutorial')">Tutorial / How to Use</button>
+            <button class="tab-btn" onclick="openTab(event, 'practice')">Practice Problems</button>
+        </div>
+
+        <!-- TAB 1 – DOWNLOAD -->
+        <div id="download" class="tab-content active">
+            <h2>Download Instructions</h2>
+            <ol>
+                <li>Find the extracted folder, double click <strong>Fluidsim</strong> folder.
+                    <img src="{{ url_for('static', filename='images/one.png') }}" class="step-image">
+                </li>
+                <li>Double click <strong>Pneumatics</strong> folder.
+                    <img src="{{ url_for('static', filename='images/two.png') }}" class="step-image">
+                </li>
+                <li>Double click <strong>Bin</strong> folder.
+                    <img src="{{ url_for('static', filename='images/three.png') }}" class="step-image">
+                </li>
+                <li>Left-click, then Right-click <strong>fl_sim_p</strong> (Application), select "Show more options".
+                    <img src="{{ url_for('static', filename='images/four.png') }}" class="step-image">
+                </li>
+                <li>Click "Send to", then "Desktop".
+                    <img src="{{ url_for('static', filename='images/five.png') }}" class="step-image">
+                </li>
+            </ol>
+            <a class="download-link" href="https://drive.google.com/uc?export=download&id=1LOi-6ka5AOu1Mdti2PRXq1ObqP58GsN2" target="_blank">
+                Download Software 2
+            </a>
+        </div>
+
+        <!-- TAB 2 – TUTORIAL -->
+        <div id="tutorial" class="tab-content">
+            <h3>Tutorial / How to Use Software 2</h3>
+
+            <h2>Pneumatics</h2>
+            <p>Pneumatics uses only compressed air to control cylinders and valves.</p>
+
+            <div class="tutorial-title">Image 1 – Parts of Software</div>
+            <img src="{{ url_for('static', filename='images/pneu.png') }}" class="step-image">
+            <div class="tutorial-description">
+                1. Menu Bar – File, Edit, View, and Settings.<br>
+                2. Toolbar – Zoom, Run, Pause, Stop.<br>
+                3. Component Library – Drag pneumatic symbols into the workspace.<br>
+                4. Drawing Workspace – Area to create your pneumatic diagram.
+            </div>
+
+            <div class="tutorial-title">Image 2 – Creating a New Diagram</div>
+            <img src="{{ url_for('static', filename='images/tutt1.png') }}" class="step-image">
+            <div class="tutorial-description">
+                Click <strong>New</strong> to create a new diagram.
+            </div>
+
+            <div class="tutorial-title">Image 3 – Adding Components</div>
+            <img src="{{ url_for('static', filename='images/tutt2.png') }}" class="step-image">
+            <div class="tutorial-description">
+                Select components from the library and place them into your circuit.
+            </div>
+
+            <div class="tutorial-title">Image 4 – Editing Components</div>
+            <img src="{{ url_for('static', filename='images/tutt3.png') }}" class="step-image">
+            <div class="tutorial-description">
+                Double-click valves to modify settings; label switches and actuators.
+            </div>
+
+            <div class="tutorial-title">Image 5 – Completing the Pneumatic Diagram</div>
+            <img src="{{ url_for('static', filename='images/tutt4.png') }}" class="step-image">
+            <div class="tutorial-description">
+                Connect all components and finalize the circuit.
+            </div>
+
+            <div class="tutorial-title">Image 6 – Simulating Pneumatic Circuit</div>
+            <img src="{{ url_for('static', filename='images/tutt5.png') }}" class="step-image">
+            <div class="tutorial-description">
+                Press <strong>Play</strong> to simulate the circuit.
+            </div>
+
+            <h2>Electro-Pneumatics</h2>
+            <p>Electro-pneumatics adds electrical devices like switches and relays to control pneumatic valves automatically.</p>
+
+            <div class="tutorial-title">Image 7 – Adding Electrical Components</div>
+            <img src="{{ url_for('static', filename='images/tutt6.png') }}" class="step-image">
+            <div class="tutorial-description">
+                Add electrical components and adjust valve types by double-clicking.
+            </div>
+
+            <div class="tutorial-title">Image 8 – Simulating Electro-Pneumatic Circuit</div>
+            <img src="{{ url_for('static', filename='images/tutt7.png') }}" class="step-image">
+            <div class="tutorial-description">
+                Press <strong>Play</strong> to simulate the circuit.
+            </div>
+        </div>
+
+        <!-- TAB 3 – PRACTICE -->
+        <div id="practice" class="tab-content">
+            <h3>Practice Problems</h3>
+            <p>
+                1. Use an <strong>AND valve</strong> with a <strong>Double-Acting Cylinder</strong>.<br>
+                2. Use an <strong>OR valve</strong> with a <strong>Single-Acting Cylinder</strong>.<br>
+                3. Use a <strong>Timer Relay</strong> to control a <strong>Single-Acting Cylinder</strong>.<br>
+                4. Use a <strong>Counter Relay</strong> with a <strong>Double-Acting Cylinder</strong>.<br>
+                5. Create a sequence: <strong>A+ B+, TIMER, A– B–</strong>.<br>
+            </p>
+        </div>
+
+        <!-- RETURN HOME -->
+        <div class="return-home">
+            <a href="{{ url_for('home') }}">&#8592; Return to Home Page</a>
+        </div>
+    </div>
+
+    <script>
+        function openTab(evt, tabName) {
+            const tabcontent = document.querySelectorAll(".tab-content");
+            const tabbtns = document.querySelectorAll(".tab-btn");
+
+            tabcontent.forEach(tc => tc.classList.remove("active"));
+            tabbtns.forEach(btn => btn.classList.remove("active"));
+
+            document.getElementById(tabName).classList.add("active");
+            evt.currentTarget.classList.add("active");
+        }
+    </script>
+</body>
+</html>

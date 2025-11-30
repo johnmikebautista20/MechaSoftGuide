@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>MechaSoftGuide</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+</head>
+<body>
+    <header>
+        <img src="{{ url_for('static', filename='images/logo.png') }}" alt="Logo">
+        <h1>MechaSoftGuide</h1>
+    </header>
+
+    <h2 style="margin-top:20px;">Free software downloads, tutorials, and practice problems for Mechatronics students.</h2>
+
+    <div class="software-container">
+        <div class="software-box">
+            <img src="{{ url_for('static', filename='images/circuit-wizard-icon.png') }}" alt="Software 1">
+            <h3>Software 1</h3>
+            <button onclick="window.location.href='/software1'">Open</button>
+        </div>
+        <div class="software-box">
+            <img src="{{ url_for('static', filename='images/fluidsim.png') }}" alt="Software 2">
+            <h3>Software 2</h3>
+            <button onclick="window.location.href='/software2'">Open</button>
+        </div>
+        <div class="software-box">
+            <img src="{{ url_for('static', filename='images/fluidsim.png') }}" alt="Software 3">
+            <h3>Software 3</h3>
+            <button onclick="window.location.href='/software3'">Open</button>
+        </div>
+        <div class="software-box">
+            <img src="{{ url_for('static', filename='images/plc-.png') }}" alt="Software 4">
+            <h3>Software 4</h3>
+            <button onclick="window.location.href='/software4'">Open</button>
+        </div>
+    </div>
+</body>
+</html>
